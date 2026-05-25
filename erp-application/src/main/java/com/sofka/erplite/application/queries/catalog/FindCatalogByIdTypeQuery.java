@@ -2,9 +2,8 @@ package com.sofka.erplite.application.queries.catalog;
 
 import com.sofka.erplite.application.queries.catalog.records.FindCatalogByIdTypeQueryRecord;
 import com.sofka.erplite.domain.shared.enums.CatalogType;
-import com.sofka.erplite.domain.interfaces.IQuery;
 import com.sofka.erplite.domain.interfaces.IQueryHandler;
-import com.sofka.erplite.domain.shared.repository.CatalogRepositoryPort;
+import com.sofka.erplite.domain.shared.ports.CatalogRepositoryPort;
 import com.sofka.erplite.domain.views.CatalogView;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -2,7 +2,7 @@ package com.sofka.erplite.application.queries.product;
 
 import com.sofka.erplite.application.queries.product.records.FindProductByIdQueryRecord;
 import com.sofka.erplite.domain.interfaces.IQueryHandler;
-import com.sofka.erplite.domain.shared.repository.ProductCatalogRepositoryPort;
+import com.sofka.erplite.domain.shared.ports.ProductCatalogRepositoryPort;
 import com.sofka.erplite.domain.views.ProductView;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

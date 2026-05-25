@@ -5,6 +5,7 @@ import com.sofka.erplite.domain.models.product.Product;
 import com.sofka.erplite.domain.models.product.ports.out.ImageStoragePort;
 import com.sofka.erplite.domain.models.product.ports.out.ProductRepositoryPort;
 import com.sofka.erplite.domain.models.product.vo.*;
+import com.sofka.erplite.domain.shared.ports.EventPublisherPort;
 import com.sofka.erplite.domain.shared.vo.Money;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +19,7 @@ import java.util.Currency;
 public class CreateProductCommandHandler implements ICommandHandler<CreateProductCommandRequest, String> {
     private final ProductRepositoryPort productRepository;
     private final ImageStoragePort imageStoragePort;
+    private final EventPublisherPort eventPublisher;
 
     @Override
     public String handle(CreateProductCommandRequest command) {
@@ -33,6 +35,9 @@ public class CreateProductCommandHandler implements ICommandHandler<CreateProduc
         );
 
         Product product = mapToProduct(command, image, sku);
+
+        senEventMessage(product);
+        
         return productRepository.save(product).getId().toString();
     }
 
@@ -59,5 +64,15 @@ public class CreateProductCommandHandler implements ICommandHandler<CreateProduc
                 image,
                 command.createdBy()
         );
+    }
+
+
+    private void senEventMessage(Product product) {
+        product.getDomainEvents().forEach(event -> {
+            log.info("[CreateProductCommandHandler] Publicando evento: {} - {}", event.getClass().getSimpleName(), event);
+            eventPublisher.publish(event);
+        });
+
+        product.clearDomainEvents();
     }
 }

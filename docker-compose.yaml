@@ -1,6 +1,5 @@
 # version: '3.9'  # Opcional en Compose v2, la puedes dejar comentada
 services:
-  # PostgreSQL - Transactional database (Orders, Products)
   postgres:
     image: postgres:17
     container_name: erp-postgres
@@ -72,7 +71,26 @@ services:
       - redis
     networks:
       - erp-vpc
-      
+
+  # RabbitMQ - Message broker for domain events
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: erp-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - erp-vpc
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
 networks:
   erp-vpc:
     driver: bridge
